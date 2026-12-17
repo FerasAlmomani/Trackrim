@@ -1,0 +1,82 @@
+{
+  "name": "Trackrim",
+  "tagline": "Slide the edge of your trackpad.",
+  "description": "Trackrim is a free Mac app that turns the four edges of your MacBook trackpad into sliders for volume, screen brightness, keyboard backlight and video seeking. Intel and Apple silicon.",
+  "version": "1.0.0",
+  "released": "2026-12-17",
+  "locale": "en",
+  "siteUrl": "",
+  "verification": { "google": "", "bing": "" },
+  "author": { "name": "Feras Almomani", "role": "Software Development Engineer", "github": "https://github.com/FerasAlmomani" },
+  "repo": "https://github.com/FerasAlmomani/Trackrim",
+  "releases": "https://github.com/FerasAlmomani/Trackrim/releases/latest",
+  "issues": "https://github.com/FerasAlmomani/Trackrim/issues",
+  "copyright": "© 2026 Feras Almomani. All rights reserved.",
+  "disclaimer": "Not affiliated with Apple Inc. Mac and MacBook are trademarks of Apple Inc.",
+  "defaultTheme": "classic",
+  "nav": [
+    { "label": "Features", "href": "/features/" },
+    { "label": "How it works", "href": "/how-it-works/" },
+    { "label": "Compatibility", "href": "/compatibility/" },
+    { "label": "Privacy", "href": "/privacy/" },
+    { "label": "FAQ", "href": "/faq/" }
+  ],
+  "footer": [
+    { "title": "Product", "links": [
+      { "label": "Features", "href": "/features/" },
+      { "label": "How it works", "href": "/how-it-works/" },
+      { "label": "Compatibility", "href": "/compatibility/" },
+      { "label": "Changelog", "href": "/changelog/" } ] },
+    { "title": "Get it", "links": [
+      { "label": "Download", "href": "/download/" },
+      { "label": "Troubleshooting", "href": "/troubleshooting/" },
+      { "label": "FAQ", "href": "/faq/" } ] },
+    { "title": "Trust", "links": [
+      { "label": "Privacy and security", "href": "/privacy/" },
+      { "label": "About", "href": "/about/" },
+      { "label": "Source on GitHub", "href": "https://github.com/FerasAlmomani/Trackrim" } ] }
+  ],
+  "themes": [
+    { "id": "classic", "name": "Classic", "colors": ["#2997ff", "#64d2ff", "#0a64d8", "#7fb8ff"] },
+    { "id": "vivid", "name": "Vivid", "colors": ["#34c759", "#ff9500", "#ff375f", "#5e5ce6"] },
+    { "id": "sunset", "name": "Sunset", "colors": ["#ff6a3d", "#ffb000", "#ff2d55", "#bf5af2"] },
+    { "id": "ocean", "name": "Ocean", "colors": ["#0a84ff", "#32ade6", "#5e5ce6", "#00b4d8"] },
+    { "id": "forest", "name": "Forest", "colors": ["#30b050", "#8fbf00", "#00a676", "#3a9d5d"] },
+    { "id": "graphite", "name": "Graphite", "colors": ["#e5e5ea", "#c7c7cc", "#aeaeb2", "#d1d1d6"] }
+  ],
+  "gestures": [
+    { "edge": "right", "label": "Right edge", "title": "Volume", "slide": "Slide up or down to change the volume.", "tap": "Tap to mute or unmute.",
+      "story": "Rest one finger on the right edge and slide up or down. A quick tap mutes and unmutes. The level follows your finger, with a small indicator above the Dock.",
+      "tech": "CoreAudio (default output device)" },
+    { "edge": "left", "label": "Left edge", "title": "Screen brightness", "slide": "Slide to dim or brighten the built-in display.", "tap": "No tap action.",
+      "story": "Slide along the left edge to dim or brighten the built-in display. It works on the MacBook's own screen, so an external monitor is left alone.",
+      "tech": "DisplayServices (built-in display only)" },
+    { "edge": "bottom", "label": "Bottom edge", "title": "Keyboard light", "slide": "Slide left or right to set the keyboard backlight.", "tap": "No tap action.",
+      "story": "Slide left and right along the bottom edge to set the keyboard backlight, from off to full, on any MacBook that has one.",
+      "tech": "CoreBrightness keyboard client" },
+    { "edge": "top", "label": "Top edge", "title": "Seek video", "slide": "Slide left or right to skip back and forward.", "tap": "Tap to play or pause.",
+      "story": "Slide along the top edge to skip back and forward in YouTube, QuickTime, VLC and most players. Tap the top edge to play or pause.",
+      "tech": "Left and right arrow keys, and the play/pause media key" }
+  ],
+  "faq": [
+    { "q": "What is Trackrim?", "a": "Trackrim is a free macOS menu bar app that turns the four edges of a MacBook trackpad into sliders for volume, screen brightness, keyboard backlight and video seeking." },
+    { "q": "Does Trackrim work on Intel Macs and Apple silicon?", "a": "Yes. It ships as one Universal build that runs natively on Intel Macs, including Core i9 MacBook Pros, and on Apple silicon (M1, M2, M3, M4 and M5), on macOS 13 or later." },
+    { "q": "How do I control Mac volume with the trackpad edge?", "a": "Place one finger on the right edge of the trackpad and slide it up or down. Tap the right edge to mute or unmute." },
+    { "q": "Will my palm trigger Trackrim while I type?", "a": "No. The palm guard is on by default: edge gestures are ignored for 0.8 seconds after any key press, and a key press during a gesture cancels it. Gestures also need a single finger that starts inside the edge zone." },
+    { "q": "Is Trackrim free and private?", "a": "Trackrim is free. It has no account, no analytics and no network code, and it never reads what you type." },
+    { "q": "Why does macOS ask for Accessibility access?", "a": "Accessibility access lets Trackrim send the play/pause and seek keys and keep the pointer still while you slide along an edge. Volume, brightness and keyboard light work without it." },
+    { "q": "Is Trackrim on the Mac App Store?", "a": "No. It uses private macOS frameworks to read raw trackpad touches, so it is distributed as a direct download from GitHub Releases. A future macOS update could change those frameworks." },
+    { "q": "Can I turn off an edge I do not use?", "a": "Yes. Open Settings from the menu bar icon and click an edge on the trackpad picture to turn it on or off. You can also change the edge width and the sensitivity." },
+    { "q": "Does it work with an external display?", "a": "Volume, keyboard light and video seeking work as usual. The left edge changes the brightness of the MacBook's built-in display only." },
+    { "q": "How do I uninstall Trackrim?", "a": "Quit it from the menu bar icon, then move Trackrim.app from Applications to the Bin. If you enabled Open at login, turn it off in Settings first." }
+  ],
+  "changelog": [
+    { "version": "1.0.0", "date": "2026-12-17", "items": [
+      "First release.",
+      "Four trackpad edges: volume, screen brightness, keyboard light and video seek.",
+      "Tap the right edge to mute, tap the top edge to play or pause.",
+      "Palm guard that ignores edges while you type.",
+      "Six colour themes, adjustable edge width and sensitivity, on-screen indicator.",
+      "Universal build for Intel and Apple silicon, Hardened Runtime, no network access." ] }
+  ]
+}

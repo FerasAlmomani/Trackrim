@@ -1,0 +1,14 @@
+{
+  "slug": "faq",
+  "navTitle": "FAQ",
+  "title": "Trackrim FAQ: volume, palm guard, Intel and Apple silicon, privacy",
+  "description": "Answers to common questions about Trackrim: what it is, Intel and Apple silicon support, palm rejection while typing, Accessibility permission, privacy, external displays and uninstalling.",
+  "eyebrow": "FAQ",
+  "heading": "Questions and answers",
+  "lede": "Short, direct answers about Trackrim.",
+  "schema": ["faq", "webpage"],
+  "blocks": [
+    { "type": "faq", "heading": "" },
+    { "type": "cta", "heading": "Still stuck?", "text": "Check the troubleshooting guide or ask on GitHub.", "button": { "label": "Troubleshooting", "href": "/troubleshooting/" } }
+  ]
+}

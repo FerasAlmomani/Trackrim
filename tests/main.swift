@@ -87,5 +87,28 @@ check(!run([[touch(0.99, 0.5)], []], config: config).isEmpty, "narrow edge width
 // Hovering touches (state 2) do not count
 check(run([[touch(0.97, 0.5, state: 2)], []]).isEmpty, "hover is ignored")
 
+// Typing guard: a palm on the edge right after a key press never starts a gesture
+do {
+    let engine = GestureEngine(); var ev: [GestureEvent] = []; engine.emit = { ev.append($0) }
+    for i in 0...10 { engine.process([touch(0.97, 0.2 + Double(i) * 0.03)], time: Double(i) * 0.01, config: EngineConfig(), secondsSinceKey: 0.2) }
+    check(ev.isEmpty, "no gesture right after typing")
+    engine.process([touch(0.97, 0.5)], time: 1.0, config: EngineConfig(), secondsSinceKey: 5)
+    check(ev.isEmpty, "contact that began during typing stays blocked after typing stops")
+    engine.process([], time: 1.1, config: EngineConfig(), secondsSinceKey: 5)
+    engine.process([touch(0.97, 0.5)], time: 2.0, config: EngineConfig(), secondsSinceKey: 5)
+    check(ev.first == .began(.right), "gesture works again after a fresh touch")
+}
+do {
+    let engine = GestureEngine(); var ev: [GestureEvent] = []; engine.emit = { ev.append($0) }
+    engine.process([touch(0.97, 0.3)], time: 0, config: EngineConfig(), secondsSinceKey: 9)
+    engine.process([touch(0.97, 0.4)], time: 0.1, config: EngineConfig(), secondsSinceKey: 9)
+    engine.process([touch(0.97, 0.5)], time: 0.2, config: EngineConfig(), secondsSinceKey: 0.01)
+    check(ev.contains(.ended(.right, moved: true)), "key press during a gesture cancels it")
+    var off = EngineConfig(); off.typingGuard = false
+    let e2 = GestureEngine(); var ev2: [GestureEvent] = []; e2.emit = { ev2.append($0) }
+    e2.process([touch(0.97, 0.3)], time: 0, config: off, secondsSinceKey: 0.1)
+    check(ev2.first == .began(.right), "guard can be turned off")
+}
+
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)

@@ -20,9 +20,11 @@ final class Preferences: ObservableObject {
     @Published var brightnessEdge: Bool { didSet { save(brightnessEdge, "brightnessEdge") } }
     @Published var keyboardEdge: Bool { didSet { save(keyboardEdge, "keyboardEdge") } }
     @Published var seekEdge: Bool { didSet { save(seekEdge, "seekEdge") } }
+    @Published var typingGuard: Bool { didSet { save(typingGuard, "typingGuard") } }
     @Published var taps: Bool { didSet { save(taps, "taps") } }
     @Published var freeze: Bool { didSet { save(freeze, "freeze") } }
     @Published var showHUD: Bool { didSet { save(showHUD, "showHUD") } }
+    @Published var theme: Theme { didSet { save(theme.rawValue, "theme") } }
     @Published var edgeWidth: Double { didSet { save(edgeWidth, "edgeWidth") } }
     @Published var sensitivity: Double { didSet { save(sensitivity, "sensitivity") } }
     @Published var launchAtLogin: Bool {
@@ -38,19 +40,21 @@ final class Preferences: ObservableObject {
     private init() {
         defaults.register(defaults: [
             "enabled": true, "volumeEdge": true, "brightnessEdge": true, "keyboardEdge": true,
-            "seekEdge": true, "taps": true, "freeze": true, "showHUD": true,
-            "edgeWidth": 0.12, "sensitivity": 1.3,
+            "seekEdge": true, "typingGuard": true, "taps": true, "freeze": true, "showHUD": true,
+            "edgeWidth": 0.12, "sensitivity": 1.3, "theme": "classic",
         ])
         enabled = defaults.bool(forKey: "enabled")
         volumeEdge = defaults.bool(forKey: "volumeEdge")
         brightnessEdge = defaults.bool(forKey: "brightnessEdge")
         keyboardEdge = defaults.bool(forKey: "keyboardEdge")
         seekEdge = defaults.bool(forKey: "seekEdge")
+        typingGuard = defaults.bool(forKey: "typingGuard")
         taps = defaults.bool(forKey: "taps")
         freeze = defaults.bool(forKey: "freeze")
         showHUD = defaults.bool(forKey: "showHUD")
-        edgeWidth = defaults.double(forKey: "edgeWidth")
-        sensitivity = defaults.double(forKey: "sensitivity")
+        theme = Theme(rawValue: defaults.string(forKey: "theme") ?? "") ?? .classic
+        edgeWidth = min(max(defaults.double(forKey: "edgeWidth"), 0.06), 0.2)
+        sensitivity = min(max(defaults.double(forKey: "sensitivity"), 0.6), 2.5)
         launchAtLogin = SMAppService.mainApp.status == .enabled
         publish()
     }
@@ -67,7 +71,7 @@ final class Preferences: ObservableObject {
         if keyboardEdge { edges.insert(.bottom) }
         if seekEdge { edges.insert(.top) }
         Self.lock.lock()
-        Self.storedConfig = EngineConfig(edgeWidth: edgeWidth, enabledEdges: edges, tapsEnabled: taps)
+        Self.storedConfig = EngineConfig(edgeWidth: edgeWidth, enabledEdges: edges, tapsEnabled: taps, typingGuard: typingGuard)
         Self.storedSensitivity = sensitivity
         Self.storedFreeze = freeze
         Self.lock.unlock()

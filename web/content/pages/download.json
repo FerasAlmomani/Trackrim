@@ -1,0 +1,29 @@
+{
+  "slug": "download",
+  "navTitle": "Download",
+  "title": "Download Trackrim for Mac: Universal build for Intel and Apple silicon",
+  "description": "Download Trackrim, the free Mac app that turns trackpad edges into volume, brightness, keyboard light and video controls. Universal build for Intel and Apple silicon, macOS 13 or later.",
+  "eyebrow": "Download",
+  "heading": "Get Trackrim for Mac",
+  "lede": "Free. Version {version}. One Universal build for Intel and Apple silicon, macOS 13 or later.",
+  "schema": ["app", "webpage"],
+  "blocks": [
+    { "type": "cta", "heading": "Trackrim {version}", "text": "Download the ZIP from GitHub Releases. It contains Trackrim.app.", "button": { "label": "Download from GitHub", "href": "release" } },
+    { "type": "steps", "heading": "Install",
+      "items": [
+        "Download the ZIP from the [latest release]({release}) and unzip it.",
+        "Move `Trackrim.app` to your Applications folder.",
+        "Right-click `Trackrim.app`, choose **Open**, then **Open** again. macOS asks this once because the app is not notarized by Apple yet.",
+        "If macOS still says the app cannot be opened, run `xattr -dr com.apple.quarantine /Applications/Trackrim.app` in Terminal and open it again.",
+        "When asked, allow **Accessibility** in System Settings, Privacy & Security. It is needed for play/pause, seeking and keeping the pointer still.",
+        "Look for the trackpad icon in the menu bar and slide a finger along any edge of the trackpad." ] },
+    { "type": "text", "heading": "Verify the download",
+      "paragraphs": [ "Each release includes a SHA-256 checksum file. In Terminal run `shasum -a 256 Trackrim-{version}.zip` and compare the result with the checksum published on the release page." ] },
+    { "type": "text", "heading": "Update",
+      "paragraphs": [ "Trackrim does not check for updates, because it never connects to the internet. Download the new version from the releases page, quit Trackrim from the menu bar and replace the app in Applications." ] },
+    { "type": "text", "heading": "Uninstall",
+      "paragraphs": [ "Turn off Open at login in Settings, quit Trackrim from the menu bar icon, and move `Trackrim.app` from Applications to the Bin." ] },
+    { "type": "text", "heading": "Requirements",
+      "paragraphs": [ "macOS 13 Ventura or later, and a MacBook trackpad or Magic Trackpad. See [compatibility](/compatibility/) for details." ] }
+  ]
+}

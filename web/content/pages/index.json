@@ -1,0 +1,44 @@
+{
+  "slug": "",
+  "navTitle": "Home",
+  "title": "Trackrim: Control Mac volume, brightness and keyboard light from your trackpad edges",
+  "description": "Trackrim is a free Mac app that turns the four edges of your MacBook trackpad into sliders for volume, screen brightness, keyboard backlight and video seeking. Intel and Apple silicon.",
+  "schema": ["app", "faq"],
+  "blocks": [
+    { "type": "hero",
+      "eyebrow": "Free for macOS · Intel and Apple silicon",
+      "heading": "Slide the edge of your trackpad.",
+      "lede": "Trackrim turns the four edges of your MacBook trackpad into sliders. Change volume, brightness and keyboard light, or scrub a video, without reaching for a key.",
+      "primary": { "label": "Download for Mac", "href": "release" },
+      "secondary": { "label": "Try it in your browser", "href": "#playground" },
+      "fine": "v{version} · macOS 13+ · M1, M2, M3, M4, M5 and Intel · no account" },
+    { "type": "definition",
+      "text": "**Trackrim** is a free macOS menu bar app that reads raw finger positions from your trackpad. A finger that lands on an edge becomes a slider: right edge for volume, left edge for screen brightness, bottom edge for keyboard backlight, top edge for video seeking." },
+    { "type": "story" },
+    { "type": "playground",
+      "heading": "Try it right here",
+      "intro": "Drag along the glowing edges with your mouse or finger. Tap the right edge to mute, the top edge to play or pause. Tab to an edge and use the arrow keys if you prefer." },
+    { "type": "cards", "heading": "Built to stay out of the way", "more": { "label": "All features", "href": "/features/" },
+      "items": [
+        { "title": "Palm guard", "text": "Edges are ignored for a moment after any key press, and a key press during a gesture cancels it. A resting palm while you type does nothing. It only asks the system how long ago the last key was pressed; it never sees which key." },
+        { "title": "Single finger only", "text": "A gesture starts only when exactly one finger lands inside an edge zone. Pointing, scrolling and every multi-finger gesture are untouched." },
+        { "title": "Light and private", "text": "About 0.1% CPU and 26 MB of memory while idle. No account, no analytics and no network code, so nothing leaves your Mac." } ] },
+    { "type": "table", "heading": "Works on every modern MacBook", "intro": "One Universal build runs natively on both processor families.",
+      "columns": ["Mac", "Processor", "Support"],
+      "rows": [
+        ["MacBook Air and Pro, 2020 and later", "Apple silicon: M1, M2, M3, M4, M5", "Native arm64"],
+        ["MacBook Pro 2018 to 2019, for example 15-inch and 16-inch with Core i7 or i9", "Intel x86_64", "Native x86_64"],
+        ["Mac with an external Magic Trackpad", "Any", "Edges work on the external trackpad too"] ],
+      "note": "Requires macOS 13 Ventura or later. Keyboard light needs a MacBook with a backlit keyboard.",
+      "more": { "label": "Full compatibility details", "href": "/compatibility/" } },
+    { "type": "themes", "heading": "Make it yours", "intro": "Six colour themes for the edges and the indicator, and a light, dark or automatic look. Your choice is remembered on this site." },
+    { "type": "steps", "heading": "Install in a minute", "more": { "label": "Full install guide", "href": "/download/" },
+      "items": [
+        "Download the ZIP from the [latest release]({release}) and unzip it.",
+        "Move `Trackrim.app` to your Applications folder.",
+        "First launch: right-click the app, choose **Open**, then **Open** again. The build is not notarized by Apple yet.",
+        "Allow **Accessibility** in System Settings, Privacy & Security. It is needed for play/pause, seeking and keeping the pointer still.",
+        "Slide a finger along any trackpad edge. Open Settings from the menu bar icon to choose edges, width and sensitivity." ] },
+    { "type": "faq", "heading": "Questions", "limit": 6, "more": { "label": "All questions", "href": "/faq/" } }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "compatibility",
+  "navTitle": "Compatibility",
+  "title": "Trackrim compatibility: Intel, M1, M2, M3, M4, M5 and macOS 13+",
+  "description": "Trackrim runs natively on Intel Macs (including Core i9 MacBook Pro) and Apple silicon M1, M2, M3, M4 and M5. Requires macOS 13 or later. Works with MacBook trackpads and the external Magic Trackpad.",
+  "eyebrow": "Compatibility",
+  "heading": "One download, every modern MacBook",
+  "lede": "Trackrim is a Universal 2 app: the same file contains native code for Intel and for Apple silicon.",
+  "schema": ["webpage"],
+  "blocks": [
+    { "type": "table", "heading": "Supported Macs",
+      "columns": ["Mac", "Processor", "Support"],
+      "rows": [
+        ["MacBook Air, 2020 and later", "Apple M1, M2, M3, M4, M5", "Native arm64"],
+        ["MacBook Pro, 2020 and later", "Apple M1, M2, M3, M4, M5 (Pro, Max, Ultra variants)", "Native arm64"],
+        ["MacBook Pro 15-inch and 16-inch, 2018 to 2019", "Intel Core i7 and Core i9", "Native x86_64"],
+        ["MacBook Air and MacBook Pro 13-inch, 2018 to 2020", "Intel Core i3, i5, i7", "Native x86_64, if it runs macOS 13"],
+        ["Any Mac with a Magic Trackpad", "Any", "Edges work on the external trackpad"] ] },
+    { "type": "table", "heading": "Requirements",
+      "columns": ["Item", "Requirement"],
+      "rows": [
+        ["macOS", "13 Ventura or later"],
+        ["Trackpad", "A built-in MacBook trackpad or an Apple Magic Trackpad"],
+        ["Keyboard light control", "A MacBook with a backlit keyboard"],
+        ["Brightness control", "The Mac's built-in display (external monitors are not changed)"],
+        ["Accessibility permission", "Optional. Needed for play/pause, seeking and keeping the pointer still"] ] },
+    { "type": "text", "heading": "Tested on",
+      "paragraphs": [
+        "Trackrim has been built and run on an Intel Core i9 MacBook Pro. The Apple silicon (arm64) half of the Universal build compiles and is code-signed, but has not yet been tested on Apple silicon hardware by the author. If you try it on an M1 to M5 Mac, please tell us how it went on [GitHub]({issues})." ] },
+    { "type": "text", "heading": "Notes",
+      "paragraphs": [
+        "No Rosetta is needed. Intel and Apple silicon each run their own native code.",
+        "Trackrim uses private macOS frameworks. A future macOS release could change them, and an update would then be published here and on GitHub." ] },
+    { "type": "cta", "heading": "Ready to try it?", "text": "Download the Universal build for your Mac.", "button": { "label": "Download", "href": "/download/" } }
+  ]
+}

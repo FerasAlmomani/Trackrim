@@ -1,0 +1,21 @@
+{
+  "slug": "about",
+  "navTitle": "About",
+  "title": "About Trackrim and its author, Feras Almomani",
+  "description": "Trackrim is built by Feras Almomani, a software development engineer. Learn why it exists, how it is made and where to find the source code.",
+  "eyebrow": "About",
+  "heading": "A small tool with one job",
+  "lede": "Trackrim is made by {author}, {role}.",
+  "schema": ["webpage"],
+  "blocks": [
+    { "type": "text", "heading": "Why it exists",
+      "paragraphs": [
+        "A MacBook trackpad has four edges that do nothing. Trackrim gives them a job: a quick way to change the volume, the screen brightness, the keyboard light or a video without leaving what you are doing.",
+        "It was designed to be free, local and quiet: no account, no network, no background work while you are not touching the trackpad." ] },
+    { "type": "text", "heading": "How it is made",
+      "paragraphs": [
+        "Trackrim is written in Swift with AppKit and SwiftUI, and built as a Universal 2 binary for Intel and Apple silicon. The gesture engine is covered by automated tests.",
+        "The source code is on [GitHub]({repo})." ] },
+    { "type": "cta", "heading": "Feedback is welcome", "text": "Tried it on an Apple silicon Mac? Found a bug? Have an idea?", "button": { "label": "Open an issue", "href": "issues" } }
+  ]
+}

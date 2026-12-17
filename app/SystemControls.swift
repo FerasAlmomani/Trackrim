@@ -8,7 +8,18 @@ import IOKit.graphics
 enum Volume {
     private static let virtualMain: AudioObjectPropertySelector = 0x766d7663 // 'vmvc'
 
+    private static var cachedDevice: AudioDeviceID?
+
+    /// Re-reads the default output device. Called once at the start of each gesture.
+    static func refreshDevice() { cachedDevice = lookupOutput() }
+
     private static func defaultOutput() -> AudioDeviceID? {
+        if let cachedDevice { return cachedDevice }
+        cachedDevice = lookupOutput()
+        return cachedDevice
+    }
+
+    private static func lookupOutput() -> AudioDeviceID? {
         var id = AudioDeviceID(0)
         var size = UInt32(MemoryLayout<AudioDeviceID>.size)
         var address = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDefaultOutputDevice,
@@ -196,6 +207,7 @@ enum KeyboardLight {
 enum Keys {
     /// Play / pause media key.
     static func playPause() {
+        GestureFlags.lastSynthetic = CACurrentMediaTime()
         for down in [true, false] {
             let flags = NSEvent.ModifierFlags(rawValue: down ? 0xa00 : 0xb00)
             let data1 = (16 << 16) | ((down ? 0xa : 0xb) << 8)
@@ -207,6 +219,7 @@ enum Keys {
 
     /// Left / right arrow, which seeks in most video players.
     static func seek(forward: Bool) {
+        GestureFlags.lastSynthetic = CACurrentMediaTime()
         let code: CGKeyCode = forward ? 124 : 123
         for down in [true, false] {
             CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: down)?.post(tap: .cghidEventTap)

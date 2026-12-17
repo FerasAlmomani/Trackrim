@@ -1,0 +1,37 @@
+{
+  "slug": "how-it-works",
+  "navTitle": "How it works",
+  "title": "How Trackrim works: raw trackpad touches, edge zones and palm guard",
+  "description": "How Trackrim turns trackpad edges into volume, brightness, keyboard light and video controls: raw touch input, edge zones, the single-finger rule, palm guard and the macOS APIs it uses.",
+  "eyebrow": "How it works",
+  "heading": "From a fingertip to a slider",
+  "lede": "A plain explanation of what happens between your finger touching the edge and the volume changing.",
+  "schema": ["webpage"],
+  "blocks": [
+    { "type": "gestures", "heading": "The four edges" },
+    { "type": "text", "heading": "1. Reading the trackpad",
+      "paragraphs": [
+        "macOS normally turns trackpad touches into pointer movement and gestures. Trackrim also reads the raw finger positions, the same data the system uses, through Apple's private MultitouchSupport framework. Each touch has a position from 0 to 1 across the trackpad.",
+        "The same framework is used on Intel and on Apple silicon MacBooks, so one Universal build covers both." ] },
+    { "type": "text", "heading": "2. Edge zones and the single-finger rule",
+      "paragraphs": [
+        "A gesture only starts when exactly one finger lands inside an edge zone. The zone width is adjustable in Settings. A finger that starts in the middle and drifts to an edge does not count, and a second finger cancels the gesture. That is why normal pointing, scrolling and multi-finger gestures are unaffected.",
+        "A slide begins after the finger has moved a few millimetres, so a simple tap is never mistaken for a slide." ] },
+    { "type": "text", "heading": "3. Palm guard",
+      "paragraphs": [
+        "While you type, a palm often rests near the trackpad edges. Trackrim asks macOS how long ago the last key was pressed. If it was less than 0.8 seconds ago, no gesture can start, and a key press during a gesture cancels it. It never sees which key was pressed.",
+        "A contact that began while you were typing stays ignored until you lift it, so a resting palm cannot start a gesture the moment you stop typing." ] },
+    { "type": "table", "heading": "4. What changes the setting",
+      "columns": ["Edge", "Action", "macOS interface"],
+      "rows": [
+        ["Right", "Volume and mute", "CoreAudio, default output device"],
+        ["Left", "Built-in display brightness", "DisplayServices"],
+        ["Bottom", "Keyboard backlight", "CoreBrightness keyboard client"],
+        ["Top", "Seek, play and pause", "Arrow keys and the play/pause media key"] ],
+      "note": "Play/pause, seeking and keeping the pointer still need Accessibility access. Volume, brightness and keyboard light do not." },
+    { "type": "text", "heading": "5. Staying fast",
+      "paragraphs": [
+        "Touch frames are handled on a background thread with almost no work per frame. Volume and brightness are only written while a finger is sliding. Idle cost is about 0.1% CPU and 26 MB of memory." ] },
+    { "type": "cta", "heading": "Want the details?", "text": "Trackrim's source code is on GitHub.", "button": { "label": "Open the repository", "href": "repo" } }
+  ]
+}

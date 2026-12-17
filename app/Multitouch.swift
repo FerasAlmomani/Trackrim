@@ -16,7 +16,7 @@ private var totalFrames = 0
 private let contactCallback: MTCallback = { device, data, count, timestamp, _ in
     guard let device, let handler = touchHandler else { return 0 }
     var points: [TouchPoint] = []
-    if let data, count > 0 {
+    if let data, count > 0, count <= 32 {
         // MTTouch is 96 bytes: identifier @16, state @20, normalized position @32/@36.
         let stride = 96
         for i in 0..<Int(count) {

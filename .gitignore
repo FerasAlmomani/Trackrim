@@ -2,3 +2,5 @@
 build/
 *.app
 dist/
+site/
+node_modules/

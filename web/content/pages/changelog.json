@@ -1,0 +1,11 @@
+{
+  "slug": "changelog",
+  "navTitle": "Changelog",
+  "title": "Trackrim changelog and release notes",
+  "description": "Release notes for Trackrim, the Mac app that turns trackpad edges into volume, brightness, keyboard light and video controls.",
+  "eyebrow": "Changelog",
+  "heading": "Release notes",
+  "lede": "What changed in each version of Trackrim.",
+  "schema": ["webpage"],
+  "blocks": [ { "type": "changelog" } ]
+}

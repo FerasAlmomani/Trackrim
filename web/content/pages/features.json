@@ -1,0 +1,31 @@
+{
+  "slug": "features",
+  "navTitle": "Features",
+  "title": "Trackrim features: trackpad edge sliders, palm guard, themes",
+  "description": "Everything Trackrim does: four trackpad edge sliders, tap actions, palm guard while typing, pointer freeze, six themes, light and dark mode, adjustable sensitivity and a tiny memory footprint.",
+  "eyebrow": "Features",
+  "heading": "Everything Trackrim does",
+  "lede": "Four edges, a handful of carefully chosen extras, and nothing that gets in your way.",
+  "schema": ["webpage"],
+  "blocks": [
+    { "type": "gestures", "heading": "Four edges, four controls" },
+    { "type": "cards", "heading": "Made for real use",
+      "items": [
+        { "title": "Tap actions", "text": "A quick tap on the right edge mutes or unmutes. A quick tap on the top edge plays or pauses. Taps can be turned off in Settings." },
+        { "title": "Palm guard", "text": "Edge gestures are ignored for 0.8 seconds after any key press, and a key press during a gesture cancels it, so a palm resting on the trackpad while you type never triggers anything." },
+        { "title": "Pointer stays still", "text": "While you slide along an edge the pointer does not move, and the click that tap-to-click would send after an edge tap is dropped. This needs Accessibility access." },
+        { "title": "On-screen indicator", "text": "A small translucent indicator above the Dock shows the level you are setting. It uses the colour of the edge and can be turned off." },
+        { "title": "Edge width and sensitivity", "text": "Make the edge zones narrower or wider and choose how far a finger has to travel to change a value." },
+        { "title": "Turn edges on or off", "text": "Click an edge on the trackpad picture in Settings to enable or disable that control." },
+        { "title": "Six colour themes", "text": "Classic, Vivid, Sunset, Ocean, Forest and Graphite colour the edges and the indicator." },
+        { "title": "Open at login", "text": "Start Trackrim with your Mac from Settings. It lives in the menu bar and has no Dock icon." },
+        { "title": "Tiny and private", "text": "About 0.1% CPU and 26 MB of memory while idle. No network code at all." } ] },
+    { "type": "list", "heading": "What Trackrim does not do",
+      "items": [
+        "It does not replace the Mac volume or brightness keys. It adds a second way to do the same things.",
+        "It does not change the brightness of external displays.",
+        "It does not read or record what you type.",
+        "It is not on the Mac App Store, because it needs private macOS frameworks to read raw trackpad touches." ] },
+    { "type": "cta", "heading": "Try the edges yourself", "text": "The demo on the home page works in any browser, with a mouse or a finger.", "button": { "label": "Open the demo", "href": "/#playground" } }
+  ]
+}

@@ -6,10 +6,16 @@ enum GestureFlags {
     private static let lock = NSLock()
     private static var _sliding = false
     private static var _lastTap = 0.0
+    private static var _lastSynthetic = 0.0
 
     static var sliding: Bool {
         get { lock.lock(); defer { lock.unlock() }; return _sliding }
         set { lock.lock(); _sliding = newValue; lock.unlock() }
+    }
+    /// Time of the last key event Trackrim posted itself, so it is not mistaken for typing.
+    static var lastSynthetic: Double {
+        get { lock.lock(); defer { lock.unlock() }; return _lastSynthetic }
+        set { lock.lock(); _lastSynthetic = newValue; lock.unlock() }
     }
     static var lastTap: Double {
         get { lock.lock(); defer { lock.unlock() }; return _lastTap }

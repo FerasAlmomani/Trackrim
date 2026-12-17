@@ -1,0 +1,24 @@
+{
+  "slug": "troubleshooting",
+  "navTitle": "Troubleshooting",
+  "title": "Trackrim troubleshooting: edges not responding, play/pause, keyboard light",
+  "description": "Fix common Trackrim problems: edges not responding, trackpad not detected, play/pause and seek not working, keyboard light not found, edges triggering by accident, and macOS blocking the app.",
+  "eyebrow": "Troubleshooting",
+  "heading": "When something does not work",
+  "lede": "Open Settings from the menu bar icon first. The Status section shows whether the trackpad is detected and whether touches are arriving.",
+  "schema": ["webpage"],
+  "blocks": [
+    { "type": "cards", "heading": "Common problems",
+      "items": [
+        { "title": "The edges do nothing", "text": "Check that Trackrim is enabled in the menu bar. In Settings, Status should show Trackpad: Detected, and the Touch frames number should grow when you touch the trackpad. Make sure the edge you want is switched on and that you start with one finger inside the edge zone. Try a wider edge width." },
+        { "title": "macOS says the app cannot be opened", "text": "Right-click the app, choose Open, then Open again. If it is still blocked, run `xattr -dr com.apple.quarantine /Applications/Trackrim.app` in Terminal." },
+        { "title": "Volume works but play/pause and seeking do not", "text": "Those need Accessibility access. Open System Settings, Privacy & Security, Accessibility and turn Trackrim on. Quit and reopen Trackrim afterwards." },
+        { "title": "The pointer jumps while I slide", "text": "Keeping the pointer still also needs Accessibility access. Grant it, or turn off Keep the pointer still in Settings." },
+        { "title": "An edge triggers while I type", "text": "Make sure Ignore edges while typing is on. If it still happens, use a narrower edge width or turn off the edge you hit most." },
+        { "title": "Keyboard light says Not found", "text": "Your Mac may have no backlit keyboard, or macOS did not expose it. The other three edges are not affected." },
+        { "title": "Volume does not change on my speakers or HDMI display", "text": "Some audio devices do not allow software volume control. Try the built-in speakers or headphones." },
+        { "title": "Brightness does not change my external monitor", "text": "This is expected. The left edge controls the MacBook's built-in display only." },
+        { "title": "Nothing works after sleep", "text": "Trackrim restarts its trackpad connection after wake. If it does not, turn it off and on again from the menu bar icon." } ] },
+    { "type": "cta", "heading": "Did not help?", "text": "Open an issue and include your Mac model, macOS version and what the Status section shows.", "button": { "label": "Open an issue", "href": "issues" } }
+  ]
+}

@@ -15,6 +15,8 @@ struct EngineConfig {
     var edgeWidth: Double = 0.12
     var enabledEdges: Set<Edge> = Set(Edge.allCases)
     var tapsEnabled: Bool = true
+    /// Ignore edge gestures while the user is typing, so a resting palm never triggers them.
+    var typingGuard: Bool = true
 }
 
 enum GestureEvent: Equatable {
@@ -31,6 +33,8 @@ final class GestureEngine {
     static let aspect = 1.55
     static let moveThreshold = 0.025
     static let tapDuration = 0.35
+    /// Seconds after the last key press during which no gesture may start.
+    static let typingDelay = 0.8
 
     var emit: (GestureEvent) -> Void = { _ in }
 
@@ -72,8 +76,16 @@ final class GestureEngine {
         }
     }
 
-    func process(_ touches: [TouchPoint], time: Double, config: EngineConfig) {
+    func process(_ touches: [TouchPoint], time: Double, config: EngineConfig, secondsSinceKey: Double = .infinity) {
         let down = touches.filter { $0.state == 3 || $0.state == 4 }
+
+        if config.typingGuard, secondsSinceKey < Self.typingDelay {
+            if let s = session { emit(.ended(s.edge, moved: s.moved)) }
+            session = nil
+            blocked = !down.isEmpty
+            wasDown = !down.isEmpty
+            return
+        }
 
         if down.count > 1 {
             if let s = session { emit(.ended(s.edge, moved: s.moved)) }

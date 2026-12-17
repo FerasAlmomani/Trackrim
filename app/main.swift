@@ -58,7 +58,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             engines[device] = engine
         }
         enginesLock.unlock()
-        engine.process(touches, time: time, config: Preferences.engineConfig)
+        var sinceKey = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyDown)
+        // A key press that Trackrim posted itself (seek, play/pause) is not typing.
+        if CACurrentMediaTime() - GestureFlags.lastSynthetic <= sinceKey + 0.05 { sinceKey = .infinity }
+        engine.process(touches, time: time, config: Preferences.engineConfig, secondsSinceKey: sinceKey)
     }
 
     private func applyEnabled() {

@@ -19,6 +19,7 @@ iconutil --convert icns "$staging/AppIcon.iconset" --output "$app/Contents/Resou
 
 sources=(
     "$source_dir/GestureEngine.swift"
+    "$source_dir/Theme.swift"
     "$source_dir/Multitouch.swift"
     "$source_dir/SystemControls.swift"
     "$source_dir/Preferences.swift"
@@ -35,7 +36,7 @@ done
 lipo -create "$staging/Trackrim-arm64" "$staging/Trackrim-x86_64" -output "$app/Contents/MacOS/Trackrim"
 cp "$source_dir/Info.plist" "$app/Contents/Info.plist"
 plutil -lint "$app/Contents/Info.plist" >/dev/null
-codesign --force --sign - "$app"
+codesign --force --options runtime --sign - "$app"
 codesign --verify --strict "$app"
 
 rm -rf "$destination"

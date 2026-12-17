@@ -1,0 +1,37 @@
+{
+  "slug": "privacy",
+  "navTitle": "Privacy",
+  "title": "Trackrim privacy and security: no network, no analytics, no keylogging",
+  "description": "Trackrim has no network code, no account and no analytics, and it never reads what you type. Learn what it accesses, why it asks for Accessibility, and how the app is built and signed.",
+  "eyebrow": "Privacy and security",
+  "heading": "Nothing leaves your Mac",
+  "lede": "Trackrim controls hardware settings. It has no reason to talk to the internet, so it does not.",
+  "schema": ["webpage"],
+  "blocks": [
+    { "type": "cards", "heading": "The short version",
+      "items": [
+        { "title": "No network", "text": "The app contains no networking code. It makes no requests, sends no data and checks for no updates." },
+        { "title": "No account, no analytics", "text": "There is nothing to sign in to and nothing is collected. Your settings are stored on your Mac in the app's preferences." },
+        { "title": "Never reads your typing", "text": "The palm guard only asks macOS how many seconds ago a key was last pressed. It never sees which key." } ] },
+    { "type": "table", "heading": "What Trackrim accesses",
+      "columns": ["What", "Why"],
+      "rows": [
+        ["Raw trackpad touches", "To detect a finger on an edge. Only positions are used, nothing is stored."],
+        ["Audio output volume and mute", "The right edge."],
+        ["Built-in display brightness", "The left edge."],
+        ["Keyboard backlight", "The bottom edge."],
+        ["Accessibility (optional)", "To send the play/pause and seek keys, and to hold the pointer still and drop the tap-to-click after an edge tap. The event tap only handles mouse movement and left-button events, never keyboard events."] ] },
+    { "type": "list", "heading": "How the app is built",
+      "items": [
+        "Universal 2 binary, code-signed with the Hardened Runtime enabled.",
+        "Not sandboxed, because reading raw trackpad input and changing display and keyboard settings requires private macOS frameworks.",
+        "Not notarized by Apple yet, so the first launch needs right-click, Open.",
+        "Settings values are validated and clamped when loaded.",
+        "Source code is available in the GitHub repository, so you can read exactly what it does." ] },
+    { "type": "text", "heading": "This website",
+      "paragraphs": [
+        "This site is static. It has no cookies, no trackers and no third-party scripts. It stores only your colour theme and light or dark choice in your browser's local storage, and never sends them anywhere." ] },
+    { "type": "text", "heading": "Report a problem",
+      "paragraphs": [ "If you find a security problem, please open an issue on [GitHub]({issues}) without including sensitive details, or contact the author through their GitHub profile." ] }
+  ]
+}
