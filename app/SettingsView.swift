@@ -64,6 +64,7 @@ struct SettingsView: View {
     let inputGuard: InputGuard
     @State private var trusted = InputGuard.isTrusted
     @State private var frames = 0
+    @State private var touchActive = false
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -119,7 +120,7 @@ struct SettingsView: View {
                 }
                 Section("Status") {
                     LabeledContent("Trackpad", value: monitor.deviceCount > 0 ? "Detected" : "Not found")
-                    LabeledContent("Touch frames", value: "\(frames)")
+                    LabeledContent("Touch input", value: touchActive ? "Receiving" : "Waiting for a touch")
                     LabeledContent("Keyboard light", value: KeyboardLight.isAvailable ? "Available" : "Not found")
                     LabeledContent("Accessibility") {
                         if trusted {
@@ -128,6 +129,10 @@ struct SettingsView: View {
                             Button("Grant…") { InputGuard.requestTrust() }
                         }
                     }
+                    if !trusted {
+                        Text("Needed for seek, play/pause and keeping the pointer still. Volume, brightness and keyboard light work without it.")
+                            .font(.caption).foregroundColor(.secondary)
+                    }
                 }
             }
             .formStyle(.grouped)
@@ -135,7 +140,9 @@ struct SettingsView: View {
         .frame(width: 440, height: 760)
         .onReceive(timer) { _ in
             trusted = InputGuard.isTrusted
-            frames = monitor.frameCount
+            let count = monitor.frameCount
+            touchActive = count != frames
+            frames = count
             inputGuard.ensureRunning()
         }
     }

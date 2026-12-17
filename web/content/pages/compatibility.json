@@ -1,8 +1,8 @@
 {
   "slug": "compatibility",
   "navTitle": "Compatibility",
-  "title": "Trackrim compatibility: Intel, M1, M2, M3, M4, M5 and macOS 13+",
-  "description": "Trackrim runs natively on Intel Macs (including Core i9 MacBook Pro) and Apple silicon M1, M2, M3, M4 and M5. Requires macOS 13 or later. Works with MacBook trackpads and the external Magic Trackpad.",
+  "title": "Trackrim compatibility: Intel, M1 to M5, macOS 13+",
+  "description": "Trackrim runs natively on Intel Macs and Apple silicon M1, M2, M3, M4 and M5 on macOS 13 or later, with MacBook trackpads and the Magic Trackpad.",
   "eyebrow": "Compatibility",
   "heading": "One download, every modern MacBook",
   "lede": "Trackrim is a Universal 2 app: the same file contains native code for Intel and for Apple silicon.",

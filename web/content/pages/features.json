@@ -1,8 +1,8 @@
 {
   "slug": "features",
   "navTitle": "Features",
-  "title": "Trackrim features: trackpad edge sliders, palm guard, themes",
-  "description": "Everything Trackrim does: four trackpad edge sliders, tap actions, palm guard while typing, pointer freeze, six themes, light and dark mode, adjustable sensitivity and a tiny memory footprint.",
+  "title": "Trackrim features: trackpad edge sliders and palm guard",
+  "description": "Four trackpad edge sliders, tap to mute or play, palm guard while typing, pointer freeze, six themes and adjustable sensitivity, in a tiny Mac app.",
   "eyebrow": "Features",
   "heading": "Everything Trackrim does",
   "lede": "Four edges, a handful of carefully chosen extras, and nothing that gets in your way.",
@@ -19,7 +19,7 @@
         { "title": "Turn edges on or off", "text": "Click an edge on the trackpad picture in Settings to enable or disable that control." },
         { "title": "Six colour themes", "text": "Classic, Vivid, Sunset, Ocean, Forest and Graphite colour the edges and the indicator." },
         { "title": "Open at login", "text": "Start Trackrim with your Mac from Settings. It lives in the menu bar and has no Dock icon." },
-        { "title": "Tiny and private", "text": "About 0.1% CPU and 26 MB of memory while idle. No network code at all." } ] },
+        { "title": "Tiny and private", "text": "Under 1% CPU and about 25 MB of memory while idle. No network code at all." } ] },
     { "type": "list", "heading": "What Trackrim does not do",
       "items": [
         "It does not replace the Mac volume or brightness keys. It adds a second way to do the same things.",

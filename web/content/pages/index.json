@@ -1,8 +1,8 @@
 {
   "slug": "",
   "navTitle": "Home",
-  "title": "Trackrim: Control Mac volume, brightness and keyboard light from your trackpad edges",
-  "description": "Trackrim is a free Mac app that turns the four edges of your MacBook trackpad into sliders for volume, screen brightness, keyboard backlight and video seeking. Intel and Apple silicon.",
+  "title": "Trackrim: Mac trackpad edges for volume and brightness",
+  "description": "Free Mac app that turns your MacBook trackpad edges into sliders for volume, brightness, keyboard light and video seeking. Intel and Apple silicon.",
   "schema": ["app", "faq"],
   "blocks": [
     { "type": "hero",
@@ -22,7 +22,7 @@
       "items": [
         { "title": "Palm guard", "text": "Edges are ignored for a moment after any key press, and a key press during a gesture cancels it. A resting palm while you type does nothing. It only asks the system how long ago the last key was pressed; it never sees which key." },
         { "title": "Single finger only", "text": "A gesture starts only when exactly one finger lands inside an edge zone. Pointing, scrolling and every multi-finger gesture are untouched." },
-        { "title": "Light and private", "text": "About 0.1% CPU and 26 MB of memory while idle. No account, no analytics and no network code, so nothing leaves your Mac." } ] },
+        { "title": "Light and private", "text": "Under 1% CPU and about 25 MB of memory while idle. No account, no analytics and no network code, so nothing leaves your Mac." } ] },
     { "type": "table", "heading": "Works on every modern MacBook", "intro": "One Universal build runs natively on both processor families.",
       "columns": ["Mac", "Processor", "Support"],
       "rows": [

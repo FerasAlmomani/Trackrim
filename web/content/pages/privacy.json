@@ -1,8 +1,8 @@
 {
   "slug": "privacy",
   "navTitle": "Privacy",
-  "title": "Trackrim privacy and security: no network, no analytics, no keylogging",
-  "description": "Trackrim has no network code, no account and no analytics, and it never reads what you type. Learn what it accesses, why it asks for Accessibility, and how the app is built and signed.",
+  "title": "Trackrim privacy: no network, no analytics, no keylogging",
+  "description": "Trackrim has no network code, no account and no analytics, and never reads what you type. See what it accesses and why it asks for Accessibility.",
   "eyebrow": "Privacy and security",
   "heading": "Nothing leaves your Mac",
   "lede": "Trackrim controls hardware settings. It has no reason to talk to the internet, so it does not.",

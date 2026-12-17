@@ -1,8 +1,8 @@
 {
   "slug": "troubleshooting",
   "navTitle": "Troubleshooting",
-  "title": "Trackrim troubleshooting: edges not responding, play/pause, keyboard light",
-  "description": "Fix common Trackrim problems: edges not responding, trackpad not detected, play/pause and seek not working, keyboard light not found, edges triggering by accident, and macOS blocking the app.",
+  "title": "Trackrim troubleshooting: fix edges, keys and keyboard light",
+  "description": "Fix common Trackrim problems: edges not responding, trackpad not found, play/pause or seek not working, keyboard light missing, macOS blocking the app.",
   "eyebrow": "Troubleshooting",
   "heading": "When something does not work",
   "lede": "Open Settings from the menu bar icon first. The Status section shows whether the trackpad is detected and whether touches are arriving.",
@@ -10,7 +10,7 @@
   "blocks": [
     { "type": "cards", "heading": "Common problems",
       "items": [
-        { "title": "The edges do nothing", "text": "Check that Trackrim is enabled in the menu bar. In Settings, Status should show Trackpad: Detected, and the Touch frames number should grow when you touch the trackpad. Make sure the edge you want is switched on and that you start with one finger inside the edge zone. Try a wider edge width." },
+        { "title": "The edges do nothing", "text": "Check that Trackrim is enabled in the menu bar. In Settings, Status should show Trackpad: Detected, and Touch input should change to Receiving when you touch the trackpad. Make sure the edge you want is switched on and that you start with one finger inside the edge zone. Try a wider edge width." },
         { "title": "macOS says the app cannot be opened", "text": "Right-click the app, choose Open, then Open again. If it is still blocked, run `xattr -dr com.apple.quarantine /Applications/Trackrim.app` in Terminal." },
         { "title": "Volume works but play/pause and seeking do not", "text": "Those need Accessibility access. Open System Settings, Privacy & Security, Accessibility and turn Trackrim on. Quit and reopen Trackrim afterwards." },
         { "title": "The pointer jumps while I slide", "text": "Keeping the pointer still also needs Accessibility access. Grant it, or turn off Keep the pointer still in Settings." },

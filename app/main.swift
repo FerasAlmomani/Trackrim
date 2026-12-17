@@ -40,6 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // Runs on the multitouch thread.
     private func handleFrame(device: UnsafeMutableRawPointer, touches: [TouchPoint], time: Double) {
+        GestureFlags.lastFrame = CACurrentMediaTime()
         enginesLock.lock()
         let engine: GestureEngine
         if let existing = engines[device] {

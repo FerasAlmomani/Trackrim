@@ -1,8 +1,8 @@
 {
   "slug": "how-it-works",
   "navTitle": "How it works",
-  "title": "How Trackrim works: raw trackpad touches, edge zones and palm guard",
-  "description": "How Trackrim turns trackpad edges into volume, brightness, keyboard light and video controls: raw touch input, edge zones, the single-finger rule, palm guard and the macOS APIs it uses.",
+  "title": "How Trackrim works: touches, edge zones, palm guard",
+  "description": "How Trackrim reads raw trackpad touches, detects edge zones, ignores your palm while typing and changes volume, brightness and keyboard light.",
   "eyebrow": "How it works",
   "heading": "From a fingertip to a slider",
   "lede": "A plain explanation of what happens between your finger touching the edge and the volume changing.",
@@ -31,7 +31,7 @@
       "note": "Play/pause, seeking and keeping the pointer still need Accessibility access. Volume, brightness and keyboard light do not." },
     { "type": "text", "heading": "5. Staying fast",
       "paragraphs": [
-        "Touch frames are handled on a background thread with almost no work per frame. Volume and brightness are only written while a finger is sliding. Idle cost is about 0.1% CPU and 26 MB of memory." ] },
+        "Touch frames are handled on a background thread with almost no work per frame. Volume and brightness are only written while a finger is sliding. Idle cost is Under 1% CPU and about 25 MB of memory." ] },
     { "type": "cta", "heading": "Want the details?", "text": "Trackrim's source code is on GitHub.", "button": { "label": "Open the repository", "href": "repo" } }
   ]
 }

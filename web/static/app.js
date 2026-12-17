@@ -40,7 +40,7 @@
     var slab = pad.querySelector('.slab');
     var ground = document.createElement('div'); ground.className = 'ground';
     pad.insertBefore(ground, pad.firstChild);
-    for (var i = 1; i <= 9; i++) {
+    for (var i = 1; i <= 6; i++) {
       var l = document.createElement('div'); l.className = 'lay'; l.style.setProperty('--i', i);
       pad.insertBefore(l, slab);
     }
@@ -49,11 +49,17 @@
   /* ---------- hero pad follows the pointer ---------- */
   var heroPad = document.querySelector('.hero-pad .pad3d');
   if (heroPad && !reduce && window.matchMedia('(pointer:fine)').matches) {
+    var px = 0, py = 0, pend = false, heroVisible = true;
+    new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; }).observe(heroPad);
+    var pointerFrame = function () {
+      pend = false;
+      heroPad.style.transform = 'rotateX(' + (52 - py * 14) + 'deg) rotateZ(' + (-24 + px * 18) + 'deg)';
+      heroPad.style.setProperty('--sheen', (50 - px * 90) + '%');
+    };
     window.addEventListener('pointermove', function (e) {
-      var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      heroPad.style.setProperty('--rx', (52 - y * 14) + 'deg');
-      heroPad.style.setProperty('--rz', (-24 + x * 18) + 'deg');
-      heroPad.style.setProperty('--sheen', (50 - x * 90) + '%');
+      if (!heroVisible) return;
+      px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5;
+      if (!pend) { pend = true; requestAnimationFrame(pointerFrame); }
     }, { passive: true });
   }
 
@@ -88,8 +94,7 @@
       var idx = Math.min(n - 1, Math.floor(p * n));
       var t = clamp(p * n - idx, 0, 1);
       var e = ease(t);
-      pad.style.setProperty('--rx', lerp(58, 34, ease(p)) + 'deg');
-      pad.style.setProperty('--rz', lerp(-30, -6, ease(p)) + 'deg');
+      pad.style.transform = 'rotateX(' + lerp(58, 34, ease(p)) + 'deg) rotateZ(' + lerp(-30, -6, ease(p)) + 'deg)';
       pad.style.setProperty('--sheen', lerp(90, -20, p) + '%');
 
       var name = order[idx], x, y, value;

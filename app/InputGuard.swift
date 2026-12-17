@@ -7,10 +7,16 @@ enum GestureFlags {
     private static var _sliding = false
     private static var _lastTap = 0.0
     private static var _lastSynthetic = 0.0
+    private static var _lastFrame = 0.0
 
     static var sliding: Bool {
         get { lock.lock(); defer { lock.unlock() }; return _sliding }
         set { lock.lock(); _sliding = newValue; lock.unlock() }
+    }
+    /// Time of the last trackpad frame, so a missed finger-lift can never leave the pointer frozen.
+    static var lastFrame: Double {
+        get { lock.lock(); defer { lock.unlock() }; return _lastFrame }
+        set { lock.lock(); _lastFrame = newValue; lock.unlock() }
     }
     /// Time of the last key event Trackrim posted itself, so it is not mistaken for typing.
     static var lastSynthetic: Double {
@@ -54,7 +60,7 @@ final class InputGuard {
             }
             switch type {
             case .mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged:
-                if GestureFlags.sliding && Preferences.freezeCursor { return nil }
+                if GestureFlags.sliding && Preferences.freezeCursor && CACurrentMediaTime() - GestureFlags.lastFrame < 0.25 { return nil }
             case .leftMouseDown, .leftMouseUp:
                 if CACurrentMediaTime() - GestureFlags.lastTap < 0.4 { return nil }
             default:
@@ -67,7 +73,15 @@ final class InputGuard {
                                            userInfo: Unmanaged.passUnretained(self).toOpaque()) else { return }
         tap = port
         source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, port, 0)
-        CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
-        CGEvent.tapEnable(tap: port, enable: true)
+        // Own thread: the tap sits in the path of every mouse event, so it must never wait on the UI.
+        let src = source
+        let thread = Thread {
+            CFRunLoopAddSource(CFRunLoopGetCurrent(), src, .commonModes)
+            CGEvent.tapEnable(tap: port, enable: true)
+            CFRunLoopRun()
+        }
+        thread.name = "Trackrim.InputGuard"
+        thread.qualityOfService = .userInteractive
+        thread.start()
     }
 }
