@@ -76,10 +76,15 @@ final class GestureEngine {
         }
     }
 
-    func process(_ touches: [TouchPoint], time: Double, config: EngineConfig, secondsSinceKey: Double = .infinity) {
+    /// `secondsSinceKey` is only evaluated when the answer can change the outcome
+    /// (a gesture is running or a single finger may start one), so ordinary pointing
+    /// never pays for the system call behind it.
+    func process(_ touches: [TouchPoint], time: Double, config: EngineConfig,
+                 secondsSinceKey: @autoclosure () -> Double = .infinity) {
         let down = touches.filter { $0.state == 3 || $0.state == 4 }
+        let keyMatters = session != nil || (down.count == 1 && !blocked && !wasDown)
 
-        if config.typingGuard, secondsSinceKey < Self.typingDelay {
+        if config.typingGuard, keyMatters, secondsSinceKey() < Self.typingDelay {
             if let s = session { emit(.ended(s.edge, moved: s.moved)) }
             session = nil
             blocked = !down.isEmpty
