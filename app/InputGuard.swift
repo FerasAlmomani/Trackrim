@@ -1,0 +1,67 @@
+import AppKit
+import ApplicationServices
+
+/// Shared gesture flags, written by the multitouch thread and read by the event tap.
+enum GestureFlags {
+    private static let lock = NSLock()
+    private static var _sliding = false
+    private static var _lastTap = 0.0
+
+    static var sliding: Bool {
+        get { lock.lock(); defer { lock.unlock() }; return _sliding }
+        set { lock.lock(); _sliding = newValue; lock.unlock() }
+    }
+    static var lastTap: Double {
+        get { lock.lock(); defer { lock.unlock() }; return _lastTap }
+        set { lock.lock(); _lastTap = newValue; lock.unlock() }
+    }
+}
+
+/// Keeps the pointer still while a finger slides along an edge, and drops the
+/// click that "tap to click" would otherwise send after an edge tap.
+/// Needs the Accessibility permission. Everything else works without it.
+final class InputGuard {
+    private var tap: CFMachPort?
+    private var source: CFRunLoopSource?
+
+    static var isTrusted: Bool { AXIsProcessTrusted() }
+
+    static func requestTrust() {
+        // "AXTrustedCheckOptionPrompt" is the value of kAXTrustedCheckOptionPrompt.
+        _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
+    }
+
+    var isRunning: Bool { tap != nil }
+
+    func ensureRunning() {
+        guard tap == nil, Self.isTrusted else { return }
+        let types: [CGEventType] = [.mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged,
+                                    .leftMouseDown, .leftMouseUp]
+        let mask = types.reduce(CGEventMask(0)) { $0 | (CGEventMask(1) << $1.rawValue) }
+        let callback: CGEventTapCallBack = { _, type, event, userInfo in
+            if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+                if let userInfo {
+                    let guardObject = Unmanaged<InputGuard>.fromOpaque(userInfo).takeUnretainedValue()
+                    if let port = guardObject.tap { CGEvent.tapEnable(tap: port, enable: true) }
+                }
+                return Unmanaged.passUnretained(event)
+            }
+            switch type {
+            case .mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged:
+                if GestureFlags.sliding && Preferences.freezeCursor { return nil }
+            case .leftMouseDown, .leftMouseUp:
+                if CACurrentMediaTime() - GestureFlags.lastTap < 0.4 { return nil }
+            default:
+                break
+            }
+            return Unmanaged.passUnretained(event)
+        }
+        guard let port = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap, options: .defaultTap,
+                                           eventsOfInterest: mask, callback: callback,
+                                           userInfo: Unmanaged.passUnretained(self).toOpaque()) else { return }
+        tap = port
+        source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, port, 0)
+        CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
+        CGEvent.tapEnable(tap: port, enable: true)
+    }
+}
