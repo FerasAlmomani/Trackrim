@@ -22,16 +22,16 @@
         "While you type, a palm often rests near the trackpad edges. Trackrim asks macOS how long ago the last key was pressed. If it was less than 0.8 seconds ago, no gesture can start, and a key press during a gesture cancels it. It never sees which key was pressed.",
         "A contact that began while you were typing stays ignored until you lift it, so a resting palm cannot start a gesture the moment you stop typing." ] },
     { "type": "table", "heading": "4. What changes the setting",
-      "columns": ["Edge", "Action", "macOS interface"],
+      "columns": ["Control", "Action", "macOS interface"],
       "rows": [
-        ["Right", "Volume and mute", "CoreAudio, default output device"],
-        ["Left", "Built-in display brightness", "DisplayServices"],
-        ["Bottom", "Keyboard backlight", "CoreBrightness keyboard client"],
-        ["Top", "Seek, play and pause", "Arrow keys and the play/pause media key"] ],
-      "note": "Play/pause, seeking and keeping the pointer still need Accessibility access. Volume, brightness and keyboard light do not." },
+        ["Volume", "Volume and mute", "CoreAudio, default output device"],
+        ["Brightness", "Built-in display brightness", "DisplayServices"],
+        ["Keyboard light", "Keyboard backlight", "CoreBrightness keyboard client"],
+        ["Seek", "Seek, play and pause", "Arrow keys and the play/pause media key"] ],
+      "note": "Each control can sit on any edge: by default volume is on the right, brightness on the left, keyboard light at the bottom and seek at the top. Play/pause, seeking and keeping the pointer still need Accessibility access. Volume, brightness and keyboard light do not." },
     { "type": "text", "heading": "5. Staying fast",
       "paragraphs": [
-        "Touch frames are handled on a background thread with almost no work per frame. Volume and brightness are only written while a finger is sliding. Idle cost is Under 1% CPU and about 25 MB of memory." ] },
+        "Touch frames are handled on a background thread with almost no work per frame. Volume and brightness are only written while a finger is sliding. Idle cost is under 1% CPU and about 25 MB of memory." ] },
     { "type": "cta", "heading": "Want the details?", "text": "Trackrim's source code is on GitHub.", "button": { "label": "Open the repository", "href": "repo" } }
   ]
 }

@@ -13,7 +13,7 @@
       "secondary": { "label": "Try it in your browser", "href": "#playground" },
       "fine": "v{version} · macOS 13+ · M1, M2, M3, M4, M5 and Intel · no account" },
     { "type": "definition",
-      "text": "**Trackrim** is a free macOS menu bar app that reads raw finger positions from your trackpad. A finger that lands on an edge becomes a slider: right edge for volume, left edge for screen brightness, bottom edge for keyboard backlight, top edge for video seeking." },
+      "text": "**Trackrim** is a free macOS menu bar app that reads raw finger positions from your trackpad. A finger that lands on an edge becomes a slider. By default the right edge sets volume, the left edge screen brightness, the bottom edge keyboard backlight and the top edge video seeking, and you can put any of them on any edge." },
     { "type": "story" },
     { "type": "playground",
       "heading": "Try it right here",

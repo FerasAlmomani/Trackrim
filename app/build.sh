@@ -19,6 +19,7 @@ iconutil --convert icns "$staging/AppIcon.iconset" --output "$app/Contents/Resou
 
 sources=(
     "$source_dir/GestureEngine.swift"
+    "$source_dir/Control.swift"
     "$source_dir/Theme.swift"
     "$source_dir/Multitouch.swift"
     "$source_dir/SystemControls.swift"

@@ -16,10 +16,8 @@ final class Preferences: ObservableObject {
     static var freezeCursor: Bool { lock.lock(); defer { lock.unlock() }; return storedFreeze }
 
     @Published var enabled: Bool { didSet { save(enabled, "enabled") } }
-    @Published var volumeEdge: Bool { didSet { save(volumeEdge, "volumeEdge") } }
-    @Published var brightnessEdge: Bool { didSet { save(brightnessEdge, "brightnessEdge") } }
-    @Published var keyboardEdge: Bool { didSet { save(keyboardEdge, "keyboardEdge") } }
-    @Published var seekEdge: Bool { didSet { save(seekEdge, "seekEdge") } }
+    /// Which control sits on which edge. A missing edge is switched off.
+    @Published var layout: [Edge: Control] { didSet { defaults.set(EdgeLayout.encode(layout), forKey: "layout"); publish() } }
     @Published var typingGuard: Bool { didSet { save(typingGuard, "typingGuard") } }
     @Published var taps: Bool { didSet { save(taps, "taps") } }
     @Published var freeze: Bool { didSet { save(freeze, "freeze") } }
@@ -39,15 +37,22 @@ final class Preferences: ObservableObject {
 
     private init() {
         defaults.register(defaults: [
-            "enabled": true, "volumeEdge": true, "brightnessEdge": true, "keyboardEdge": true,
-            "seekEdge": true, "typingGuard": true, "taps": true, "freeze": true, "showHUD": true,
+            "enabled": true, "typingGuard": true, "taps": true, "freeze": true, "showHUD": true,
             "edgeWidth": 0.12, "sensitivity": 1.3, "theme": "classic",
         ])
         enabled = defaults.bool(forKey: "enabled")
-        volumeEdge = defaults.bool(forKey: "volumeEdge")
-        brightnessEdge = defaults.bool(forKey: "brightnessEdge")
-        keyboardEdge = defaults.bool(forKey: "keyboardEdge")
-        seekEdge = defaults.bool(forKey: "seekEdge")
+        if let stored = defaults.dictionary(forKey: "layout") as? [String: String] {
+            layout = EdgeLayout.decode(stored)
+        } else {
+            // First run of this version: keep whatever edges were switched off before.
+            var migrated = Edge.defaultLayout
+            if defaults.object(forKey: "volumeEdge") != nil, !defaults.bool(forKey: "volumeEdge") { migrated[.right] = nil }
+            if defaults.object(forKey: "brightnessEdge") != nil, !defaults.bool(forKey: "brightnessEdge") { migrated[.left] = nil }
+            if defaults.object(forKey: "keyboardEdge") != nil, !defaults.bool(forKey: "keyboardEdge") { migrated[.bottom] = nil }
+            if defaults.object(forKey: "seekEdge") != nil, !defaults.bool(forKey: "seekEdge") { migrated[.top] = nil }
+            layout = migrated
+            defaults.set(EdgeLayout.encode(migrated), forKey: "layout")
+        }
         typingGuard = defaults.bool(forKey: "typingGuard")
         taps = defaults.bool(forKey: "taps")
         freeze = defaults.bool(forKey: "freeze")
@@ -59,17 +64,17 @@ final class Preferences: ObservableObject {
         publish()
     }
 
+    func assign(_ control: Control?, to edge: Edge) {
+        layout = EdgeLayout.assign(control, to: edge, in: layout)
+    }
+
     private func save<T>(_ value: T, _ key: String) {
         defaults.set(value, forKey: key)
         publish()
     }
 
     private func publish() {
-        var edges = Set<Edge>()
-        if volumeEdge { edges.insert(.right) }
-        if brightnessEdge { edges.insert(.left) }
-        if keyboardEdge { edges.insert(.bottom) }
-        if seekEdge { edges.insert(.top) }
+        let edges = Set(layout.keys)
         Self.lock.lock()
         Self.storedConfig = EngineConfig(edgeWidth: edgeWidth, enabledEdges: edges, tapsEnabled: taps, typingGuard: typingGuard)
         Self.storedSensitivity = sensitivity

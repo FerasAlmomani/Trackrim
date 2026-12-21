@@ -2,7 +2,7 @@
   "name": "Trackrim",
   "tagline": "Slide the edge of your trackpad.",
   "description": "Trackrim is a free Mac app that turns the four edges of your MacBook trackpad into sliders for volume, screen brightness, keyboard backlight and video seeking. Intel and Apple silicon.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "released": "2026-12-17",
   "locale": "en",
   "siteUrl": "",
@@ -66,11 +66,19 @@
     { "q": "Is Trackrim free and private?", "a": "Trackrim is free. It has no account, no analytics and no network code, and it never reads what you type." },
     { "q": "Why does macOS ask for Accessibility access?", "a": "Accessibility access lets Trackrim send the play/pause and seek keys and keep the pointer still while you slide along an edge. Volume, brightness and keyboard light work without it." },
     { "q": "Is Trackrim on the Mac App Store?", "a": "No. It uses private macOS frameworks to read raw trackpad touches, so it is distributed as a direct download from GitHub Releases. A future macOS update could change those frameworks." },
-    { "q": "Can I turn off an edge I do not use?", "a": "Yes. Open Settings from the menu bar icon and click an edge on the trackpad picture to turn it on or off. You can also change the edge width and the sensitivity." },
+    { "q": "Can I change which edge does what?", "a": "Yes. Each of the four controls (volume, brightness, keyboard light and seek) can go on any edge. Open Settings, choose the Edges tab and pick a control from the menu next to each edge. If you put a control on an edge that is already used, the two swap places. The same choice is in the menu bar icon under Edges." },
+    { "q": "Can I turn off an edge I do not use?", "a": "Yes. Choose Off for that edge in Settings, or use the menu bar icon: Edges, then the edge, then Off. Turn all edges off with one click and turn on only the ones you want. You can also switch tap actions, palm guard, pointer freeze and the indicator on or off from the same menu." },
     { "q": "Does it work with an external display?", "a": "Volume, keyboard light and video seeking work as usual. The left edge changes the brightness of the MacBook's built-in display only." },
     { "q": "How do I uninstall Trackrim?", "a": "Quit it from the menu bar icon, then move Trackrim.app from Applications to the Bin. If you enabled Open at login, turn it off in Settings first." }
   ],
   "changelog": [
+    { "version": "1.1.0", "date": "2026-12-21", "items": [
+      "Put any control on any edge: volume, brightness, keyboard light and seek can each go on the top, left, right or bottom edge, or an edge can be switched off.",
+      "Settings reorganised into Edges, Gestures, Appearance and General tabs.",
+      "Quick switches in the menu bar for every edge, option and theme.",
+      "The pointer can no longer stay frozen if a finger lift is missed, and the pointer guard no longer waits on the interface.",
+      "Lower idle cost: the keyboard check only runs when a gesture could start."
+    ] },
     { "version": "1.0.0", "date": "2026-12-17", "items": [
       "First release.",
       "Four trackpad edges: volume, screen brightness, keyboard light and video seek.",

@@ -26,6 +26,8 @@
 
 ## Features
 
+Each control can go on **any edge**. This is the default layout:
+
 | Edge | Slide | Tap |
 | --- | --- | --- |
 | Right | Volume | Mute / unmute |
@@ -37,7 +39,7 @@
 - **Doesn't interfere with normal use**: a gesture only starts when a single finger lands inside an edge zone. Pointing, scrolling and multi-finger gestures behave as usual, and a second finger cancels the gesture.
 - **Palm guard**: edges are ignored for 0.8 s after any key press, and typing during a gesture cancels it.
 - **On-screen indicator** (HUD) while you slide, with six colour themes: Classic, Vivid, Sunset, Ocean, Forest, Graphite.
-- **Configurable**: turn each edge on or off, adjust edge width and sensitivity, toggle taps, the cursor freeze, the HUD and launch at login.
+- **Configurable**: put any control on any edge (or switch an edge off), adjust edge width and sensitivity, toggle taps, the cursor freeze, the HUD and launch at login, from Settings or the menu bar.
 - **Free and local**: no account, no telemetry, no network code.
 
 ## Compatibility
@@ -58,7 +60,7 @@ Developed and tested on an Intel Core i9 MacBook Pro. The arm64 slice compiles a
    ```
 4. Grant **Accessibility** access when asked (System Settings → Privacy & Security → Accessibility). It is used for the seek and play/pause keys and to keep the pointer still while you slide. Volume, brightness and keyboard light work without it.
 
-Open **Settings…** from the menu bar icon to configure edges, theme, edge width, sensitivity, palm guard, the indicator and launch at login.
+Trackrim lives in the menu bar. Click its icon, then **Edges**, to put volume, brightness, keyboard light or seek on any edge (or switch an edge off), and to flip the options and theme. **Settings…** has the same choices in four tabs: Edges, Gestures (tap actions, edge width, sensitivity, palm guard, pointer freeze), Appearance (theme, on-screen indicator) and General (launch at login, status).
 
 ## Build from source
 

@@ -110,5 +110,26 @@ do {
     check(ev2.first == .began(.right), "guard can be turned off")
 }
 
+// Edge layout: any control on any edge
+do {
+    let d = Edge.defaultLayout
+    check(d.count == 4 && Set(d.values).count == 4, "default layout uses each control once")
+    let moved = EdgeLayout.assign(.volume, to: .top, in: d)
+    check(moved[.top] == .volume, "volume can be put on the top edge")
+    check(moved[.right] == .seek, "the control that was on top swaps to the edge volume left")
+    check(Set(moved.values).count == moved.count, "a control never sits on two edges")
+    let cleared = EdgeLayout.assign(nil, to: .left, in: d)
+    check(cleared[.left] == nil && cleared.count == 3, "an edge can be switched off")
+    let onFree = EdgeLayout.assign(.brightness, to: .left, in: cleared)
+    check(onFree[.left] == .brightness, "a control can be put back on a free edge")
+    let toFree = EdgeLayout.assign(.volume, to: .left, in: cleared)
+    check(toFree[.left] == .volume && toFree[.right] == nil, "moving to a free edge leaves the old edge off")
+    let again = EdgeLayout.assign(.volume, to: .right, in: d)
+    check(again == d, "assigning a control to its own edge changes nothing")
+    check(EdgeLayout.decode(EdgeLayout.encode(moved)) == moved, "layout survives save and load")
+    check(EdgeLayout.decode(["top": "volume", "left": "volume", "right": "nonsense"]).count == 1, "bad or duplicate saved values are dropped")
+    check(Control.volume.tapDetail != nil && Control.brightness.tapDetail == nil, "only volume and seek have tap actions")
+}
+
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)
